@@ -6,12 +6,15 @@ namespace Drupal\Tests\facets_year_range\Functional;
 
 use Drupal\Core\Url;
 use Drupal\Tests\facets\Functional\FacetsTestBase;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the date range facet.
  *
  * @group facets
+ * @group facets_year_range
  */
+#[RunTestsInSeparateProcesses]
 class YearRangeIntegrationTest extends FacetsTestBase {
 
   /**

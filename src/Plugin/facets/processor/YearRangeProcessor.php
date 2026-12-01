@@ -90,10 +90,11 @@ class YearRangeProcessor extends ProcessorPluginBase implements PreQueryProcesso
       $url = $result->getUrl();
       $query = $url->getOption('query');
 
-      // Remove all the query filters for the field of the facet.
+      // Remove all the query filters for the field of the facet. Match the
+      // separator too: another facet's alias can start with this one's.
       if (isset($query[$filter_key])) {
         foreach ($query[$filter_key] as $id => $filter) {
-          if (strpos($filter, $facet->getUrlAlias()) === 0) {
+          if (strpos($filter, $facet->getUrlAlias() . $url_processor->getSeparator()) === 0) {
             unset($query[$filter_key][$id]);
           }
         }
